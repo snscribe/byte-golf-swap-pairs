@@ -1,4 +1,5 @@
 import fs from "fs";
-const name = fs.readdirSync("/input")[0];
-const text = fs.readFileSync("/input/" + name, "utf8");
-fs.writeFileSync("/output/" + name.replace(".in", ".out"), text.replace(/([^\n])([^\n])/gu, "$2$1"));
+const f = fs.readdirSync("/input")[0];
+const s = fs.readFileSync("/input/" + f, "utf8");
+const r = s.split("\n").map(l => [...l].map((c, i, a) => a[i + (i % 2 ? -1 : 1)] ?? c).join("")).join("\n");
+fs.writeFileSync("/output/" + f.slice(0, -3) + ".out", r);
